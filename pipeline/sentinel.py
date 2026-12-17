@@ -56,9 +56,13 @@ def load_ndvi(items, bbox: list, offset: float) -> xr.DataArray:
         chunks={},
     )
     valid = data.scl.isin(VALID_SCL)
-    red = data.red.where(valid) * 0.0001 + offset
-    nir = data.nir.where(valid) * 0.0001 + offset
-    return (nir - red) / (nir + red)
+    # Dark pixels can make nir + red close to zero after the -0.1 offset, which gives huge NDVI values.
+    # So reflectance is clipped at 0, pixels with nir + red <= 0.05 are masked and NDVI is clipped to [-1, 1].
+    # Months before 2025-02 were computed without this fix.
+    red = (data.red.where(valid) * 0.0001 + offset).clip(min=0)
+    nir = (data.nir.where(valid) * 0.0001 + offset).clip(min=0)
+    total = nir + red
+    return ((nir - red) / total).where(total > 0.05).clip(-1, 1)
 
 
 def monthly_ndvi(bbox: list, month: str) -> dict:
