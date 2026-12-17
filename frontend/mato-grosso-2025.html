@@ -367,6 +367,14 @@ footer a:hover{color:var(--fg)}
 .leaflet-control-attribution{background:rgba(0,0,0,.55);box-shadow:none;margin:0;font-size:9px;padding:0 5px;color:#525a52;line-height:1.4}
 .leaflet-container .leaflet-control-attribution a{text-decoration:none;color:#68bf68}
 
+.demo-banner{
+  background:var(--bg-3); color:var(--fg);
+  border-bottom:2px solid var(--amber);
+  padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  font-size:14px; line-height:1.5; text-align:center;
+}
 /* Mobile */
 @media(max-width:640px){
   .app-panel{width:100%;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);max-height:45vh}
@@ -383,6 +391,11 @@ footer a:hover{color:var(--fg)}
 <!-- ═══════════════════════════════════════════════════════════
      HERO — full-viewport immersive map
 ══════════════════════════════════════════════════════════════ -->
+<div class="demo-banner" role="note">
+  <strong>Illustrative demo.</strong> All values on this page are sample data, not measured results.
+  No compliance conclusion should be drawn.
+</div>
+
 <div class="app-hero">
 
   <!-- Map + panel row -->
@@ -393,9 +406,9 @@ footer a:hover{color:var(--fg)}
 
       <div class="ap-brand">🌽 Maize Monitor · Earth Observation</div>
 
-      <h1 class="ap-h1">Drought and <em>deforestation</em> converge over Brazil's largest maize belt</h1>
+      <h1 class="ap-h1">Illustrative: drought and <em>deforestation</em> over Brazil's largest maize belt</h1>
 
-      <p class="ap-lead">Sentinel-2 imagery reveals a compressed NDVI curve across 9.8&nbsp;million hectares. Combined with the highest land conversion rate of all 20 regions, Mato Grosso scores as EUDR non-compliant.</p>
+      <p class="ap-lead">Sample data for a demo. The NDVI curve shows what a stressed season could look like across 9.8&nbsp;million hectares. The EUDR status is a placeholder, not an assessment.</p>
 
       <!-- WHAT YOU'RE LOOKING AT -->
       <div class="ap-section">
@@ -408,8 +421,8 @@ footer a:hover{color:var(--fg)}
 
       <!-- EUDR status -->
       <div class="ap-section">
-        <div class="ap-label">EUDR compliance</div>
-        <div class="ap-row"><span>Status</span><span class="ap-badge-nc">Non-compliant</span></div>
+        <div class="ap-label">EUDR status (sample values)</div>
+        <div class="ap-row"><span>Status</span><span class="ap-badge-hl">Sample</span></div>
         <div class="ap-row"><span>Land converted post-2020</span><strong style="color:#e05050">8.3%</strong></div>
         <div class="ap-row"><span>Deforestation risk</span><strong style="color:#e05050">High</strong></div>
         <div class="ap-row"><span>Area monitored</span><strong>9,800 kha</strong></div>
@@ -469,10 +482,9 @@ footer a:hover{color:var(--fg)}
       <div class="ap-section">
         <div class="ap-label">Data source</div>
         <div class="ap-source">
-          COPERNICUS/S2_SR_HARMONIZED<br>
-          10 m · cloud filter &lt;20%<br>
-          Processed via GEE Python API<br>
-          Jan–Jul 2025
+          Sample values, not measured<br>
+          Layout follows COPERNICUS/S2_SR_HARMONIZED<br>
+          (planned data source)
         </div>
       </div>
 
@@ -528,13 +540,11 @@ footer a:hover{color:var(--fg)}
     <span class="badge-nc">EUDR Non-Compliant</span>
   </div>
 
-  <h1>Drought and <em>deforestation</em> converge over Brazil's largest maize belt</h1>
+  <h1>Illustrative: drought and <em>deforestation</em> over Brazil's largest maize belt</h1>
 
   <p class="standfirst">
-    Sentinel-2 imagery processed via the Google Earth Engine Python API reveals a compressed NDVI
-    curve across 9.8&nbsp;million hectares of Mato Grosso. Combined with an 8.3% post-2020 land
-    conversion rate, the highest of all 20 regions in this monitoring system, the region scores
-    as non-compliant under the EU Deforestation Regulation.
+  This page is a demo built on sample data. It shows how a Sentinel-2 NDVI curve, land conversion
+  and an EUDR status could be presented for one region. 
   </p>
 
   <!-- §1 -->
@@ -648,8 +658,13 @@ footer a:hover{color:var(--fg)}
   </p>
 
   <!-- §3 -->
-  <span class="section-num">§3  How it was measured</span>
-  <h2>How it was measured</h2>
+  <span class="section-num">§3  Planned design</span>
+  <h2>How it is meant to work</h2>
+  <p>
+  <strong>Status:</strong> the real NDVI time series in this project is built in
+  <code>scripts/ndvi_timeseries.py</code> from Sentinel-2 scenes found through a STAC catalog
+  (Free State, South Africa). The pipeline below is the planned design.
+  </p>
   <p>
     The pipeline authenticates to Google Earth Engine using a dedicated service account and
     queries the <code>COPERNICUS/S2_SR_HARMONIZED</code> image collection. Per-scene cloud cover
@@ -663,7 +678,7 @@ footer a:hover{color:var(--fg)}
     <div class="p-arr">→</div>
     <div class="p-step"><span class="p-icon">🌍</span><span class="p-name">Earth Engine</span><span class="p-tech">GEE Python API</span></div>
     <div class="p-arr">→</div>
-    <div class="p-step"><span class="p-icon">🔌</span><span class="p-name">Flask API</span><span class="p-tech">REST endpoints</span></div>
+    <div class="p-step"><span class="p-icon">🔌</span><span class="p-name">Fast API</span><span class="p-tech">REST endpoints</span></div>
     <div class="p-arr">→</div>
     <div class="p-step"><span class="p-icon">☁️</span><span class="p-name">Azure</span><span class="p-tech">Container Apps</span></div>
     <div class="p-arr">→</div>
@@ -758,25 +773,25 @@ footer a:hover{color:var(--fg)}
     <a class="panel" href="https://margaretjohn14-alt.github.io/maize-monitor-platform/" target="_blank">
       <span class="panel-icon">🗺️</span>
       <span class="panel-name">Live map</span>
-      <span class="panel-desc">Interactive Leaflet map, 20 regions, EUDR status, live NDVI sidebar</span>
+      <span class="panel-desc">Interactive Leaflet map, 20 regions, EUDR status, NDVI sidebar (sample data)</span>
       <span class="panel-arrow">Open ↗</span>
     </a>
     <a class="panel" href="https://maize-monitor.thankfulsand-8aae49c0.northeurope.azurecontainerapps.io/timeseries/mato-grosso" target="_blank">
       <span class="panel-icon">📡</span>
       <span class="panel-name">Timeseries API</span>
-      <span class="panel-desc"><code style="font-size:11px">GET /timeseries/mato-grosso</code> — raw monthly NDVI JSON from GEE</span>
+      <span class="panel-desc"><code style="font-size:11px">GET /timeseries/mato-grosso</code> — sample NDVI JSON</span>
       <span class="panel-arrow">Try it ↗</span>
     </a>
     <a class="panel" href="https://maize-monitor.thankfulsand-8aae49c0.northeurope.azurecontainerapps.io/estimate/mato-grosso" target="_blank">
       <span class="panel-icon">🌾</span>
       <span class="panel-name">Yield estimate API</span>
-      <span class="panel-desc"><code style="font-size:11px">GET /estimate/mato-grosso</code> — NDVI + yield forecast JSON</span>
+      <span class="panel-desc"><code style="font-size:11px">GET /estimate/mato-grosso</code> — sample NDVI + placeholder yield model</span>
       <span class="panel-arrow">Try it ↗</span>
     </a>
     <a class="panel" href="https://github.com/margaretjohn14-alt/maize-monitor-platform" target="_blank">
       <span class="panel-icon">⌨️</span>
       <span class="panel-name">Source code</span>
-      <span class="panel-desc">GEE pipeline, Flask API, Leaflet frontend, MIT licence</span>
+      <span class="panel-desc">GEE pipeline, Fast API, Leaflet frontend, MIT licence</span>
       <span class="panel-arrow">GitHub ↗</span>
     </a>
   </div>
@@ -785,7 +800,7 @@ footer a:hover{color:var(--fg)}
   <div class="cta-block">
     <div class="cta-label">Explore the data</div>
     <a class="cta-link" href="https://margaretjohn14-alt.github.io/maize-monitor-platform/" target="_blank">Open the live map ↗</a>
-    <p class="cta-sub">20 regions · NDVI time series · EUDR compliance · Live Sentinel-2 via GEE</p>
+    <p class="cta-sub">20 regions · NDVI time series · EUDR compliance · Sample data</p>
   </div>
 
   <!-- Footer -->
@@ -838,7 +853,7 @@ footer a:hover{color:var(--fg)}
   ];
 
   var COLOR = { noncompliant:'#e05050', review:'#d49920', compliant:'#68bf68' };
-  var LABEL = { noncompliant:'Non-compliant', review:'Under review', compliant:'Compliant' };
+  var LABEL = { noncompliant:'Sample', review:'Under review', compliant:'Compliant' };
 
   /* ── NDVI to overlay color ── */
   function ndviColor(v) {
